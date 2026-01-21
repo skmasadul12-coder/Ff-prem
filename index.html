@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ea580c">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>FF Sensitivity Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 8px;
+            border-radius: 5px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #ea580c;
+            cursor: pointer;
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #ea580c;
+            cursor: pointer;
+            border: none;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-orange-500 via-red-500 to-purple-600 min-h-screen">
+    <div class="max-w-4xl mx-auto p-4">
+        <div class="bg-white rounded-2xl shadow-2xl overflow-hidden">
+            
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-orange-600 to-red-600 p-6 text-white">
+                <h1 class="text-3xl font-bold text-center">🎯 FF Sensitivity</h1>
+                <p class="text-center text-orange-100 mt-2">পারফেক্ট সেটিংস খুঁজে নিন</p>
+            </div>
+
+            <div class="p-6">
+                <!-- Device & Play Style -->
+                <div class="grid md:grid-cols-2 gap-4 mb-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">ডিভাইস টাইপ</label>
+                        <select id="deviceType" class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-orange-500 focus:outline-none">
+                            <option value="phone">📱 ফোন</option>
+                            <option value="tablet">📲 ট্যাবলেট</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">প্লে স্টাইল</label>
+                        <select id="playStyle" class="w-full p-3 border-2 border-gray-300 rounded-lg focus:border-orange-500 focus:outline-none">
+                            <option value="aggressive">⚡ Aggressive (রাশার)</option>
+                            <option value="balanced" selected>⚖️ Balanced (সব রাউন্ডার)</option>
+                            <option value="stable">🎯 Stable (স্নাইপার)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="flex gap-3 mb-6">
+                    <button onclick="applyPreset()" class="flex-1 bg-gradient-to-r from-orange-500 to-red-500 text-white py-3 rounded-lg font-semibold hover:from-orange-600 hover:to-red-600 transition-all">
+                        ✓ প্রিসেট অ্যাপ্লাই করুন
+                    </button>
+                    <button onclick="resetSettings()" class="bg-gray-500 text-white py-3 px-6 rounded-lg font-semibold hover:bg-gray-600 transition-all">
+                        🔄 রিসেট
+                    </button>
+                </div>
+
+                <!-- Sliders -->
+                <div class="bg-gradient-to-br from-orange-50 to-red-50 p-6 rounded-xl mb-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">🎯 সেন্সিটিভিটি সেটিংস</h2>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium text-gray-700">জেনারেল (General)</span>
+                                <span id="generalVal" class="font-bold text-lg text-orange-600">70</span>
+                            </div>
+                            <input type="range" id="general" min="0" max="100" value="70" oninput="updateValue('general')" class="w-full">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium text-gray-700">রেড ডট (Red Dot)</span>
+                                <span id="redDotVal" class="font-bold text-lg text-red-600">60</span>
+                            </div>
+                            <input type="range" id="redDot" min="0" max="100" value="60" oninput="updateValue('redDot')" class="w-full">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium text-gray-700">2x স্কোপ (2x Scope)</span>
+                                <span id="x2Val" class="font-bold text-lg text-orange-600">50</span>
+                            </div>
+                            <input type="range" id="x2" min="0" max="100" value="50" oninput="updateValue('x2')" class="w-full">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium text-gray-700">4x স্কোপ (4x Scope)</span>
+                                <span id="x4Val" class="font-bold text-lg text-red-600">40</span>
+                            </div>
+                            <input type="range" id="x4" min="0" max="100" value="40" oninput="updateValue('x4')" class="w-full">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium text-gray-700">স্নাইপার (AWM/Kar98)</span>
+                                <span id="sniperVal" class="font-bold text-lg text-orange-600">30</span>
+                            </div>
+                            <input type="range" id="sniper" min="0" max="100" value="30" oninput="updateValue('sniper')" class="w-full">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium text-gray-700">ফ্রি লুক (Free Look)</span>
+                                <span id="freeLookVal" class="font-bold text-lg text-red-600">65</span>
+                            </div>
+                            <input type="range" id="freeLook" min="0" max="100" value="65" oninput="updateValue('freeLook')" class="w-full">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tips -->
+                <div class="bg-gradient-to-br from-purple-50 to-pink-50 p-6 rounded-xl">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">💡 প্রো টিপস</h2>
+                    
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded-lg shadow">
+                            <h3 class="font-bold text-gray-800 mb-1">🎯 হেডশট টিপস</h3>
+                            <p class="text-sm text-gray-600">কম sensitivity তে aim বেশি stable হয়। হেডশটের জন্য ৩০-৪০ ভালো</p>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-lg shadow">
+                            <h3 class="font-bold text-gray-800 mb-1">🎮 ক্রসহেয়ার</h3>
+                            <p class="text-sm text-gray-600">সবসময় মাথার লেভেলে ক্রসহেয়ার রাখুন</p>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-lg shadow">
+                            <h3 class="font-bold text-gray-800 mb-1">⚡ দ্রুত স্কোপ</h3>
+                            <p class="text-sm text-gray-600">Red Dot এ বেশি sensitivity (৬০-৭০) রাখুন</p>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-lg shadow">
+                            <h3 class="font-bold text-gray-800 mb-1">📈 প্র্যাকটিস</h3>
+                            <p class="text-sm text-gray-600">Training Ground এ প্রতিদিন ১৫ মিনিট</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Note -->
+                <div class="mt-6 bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded">
+                    <p class="text-sm text-gray-700">
+                        <span class="font-bold">মনে রাখুন:</span> সেটিংস কপি করে গেমে ঢুকুন। প্রথমে Training Ground এ টেস্ট করুন।
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const presets = {
+            phone: {
+                aggressive: { general: 80, redDot: 70, x2: 60, x4: 50, sniper: 40, freeLook: 75 },
+                balanced: { general: 70, redDot: 60, x2: 50, x4: 40, sniper: 30, freeLook: 65 },
+                stable: { general: 60, redDot: 50, x2: 40, x4: 30, sniper: 25, freeLook: 55 }
+            },
+            tablet: {
+                aggressive: { general: 65, redDot: 55, x2: 45, x4: 35, sniper: 30, freeLook: 60 },
+                balanced: { general: 55, redDot: 45, x2: 35, x4: 30, sniper: 25, freeLook: 50 },
+                stable: { general: 45, redDot: 35, x2: 30, x4: 25, sniper: 20, freeLook: 40 }
+            }
+        };
+
+        function updateValue(id) {
+            const slider = document.getElementById(id);
+            const display = document.getElementById(id + 'Val');
+            display.textContent = slider.value;
+        }
+
+        function applyPreset() {
+            const device = document.getElementById('deviceType').value;
+            const style = document.getElementById('playStyle').value;
+            const preset = presets[device][style];
+
+            document.getElementById('general').value = preset.general;
+            document.getElementById('redDot').value = preset.redDot;
+            document.getElementById('x2').value = preset.x2;
+            document.getElementById('x4').value = preset.x4;
+            document.getElementById('sniper').value = preset.sniper;
+            document.getElementById('freeLook').value = preset.freeLook;
+
+            updateValue('general');
+            updateValue('redDot');
+            updateValue('x2');
+            updateValue('x4');
+            updateValue('sniper');
+            updateValue('freeLook');
+        }
+
+        function resetSettings() {
+            document.getElementById('general').value = 70;
+            document.getElementById('redDot').value = 60;
+            document.getElementById('x2').value = 50;
+            document.getElementById('x4').value = 40;
+            document.getElementById('sniper').value = 30;
+            document.getElementById('freeLook').value = 65;
+
+            updateValue('general');
+            updateValue('redDot');
+            updateValue('x2');
+            updateValue('x4');
+            updateValue('sniper');
+            updateValue('freeLook');
+        }
+    </script>
+</body>
+  </html>
